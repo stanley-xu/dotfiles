@@ -114,7 +114,7 @@ No `create_` stub, no migration, and no entry in `run_after_check-overrides.sh`:
 
 The rest of this section is fish-specific. The `00-` prefix makes the baseline run before any other `conf.d` snippet, so those override it too. Templating and per-OS branches go in the baseline's source file (`dot_config/fish/conf.d/00-root.fish.tmpl`), same as `dot_zshrc.root.tmpl`.
 
-Aliases are shared by both shells via `~/.config/shell/aliases.sh`: keep it to `alias name='command'` lines, the one form both parse. Installers that append to `~/.zshrc` don't know about fish, so port those lines into `config.fish` by hand (use `fish_add_path -g`, not plain `fish_add_path`, which persists to `fish_variables` instead of the file).
+Aliases are per shell: zsh sources `~/.config/zsh/aliases.zsh`; fish defines `ls` in `00-root.fish` and git abbreviations (`g` + the gitconfig alias name, e.g. `gd` → `git diff`) in `conf.d/10-git-abbr.fish`. Git aliases in `~/.gitconfig.root` work in both. Installers that append to `~/.zshrc` don't know about fish, so port those lines into `config.fish` by hand (use `fish_add_path -g`, not plain `fish_add_path`, which persists to `fish_variables` instead of the file).
 
 fish runs inside Ghostty only (`command = /opt/homebrew/bin/fish` in Ghostty's *local* config, while fish is still an experiment); the login shell stays zsh.
 

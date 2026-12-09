@@ -27,7 +27,17 @@ if status is-interactive
     # ctrl-p/ctrl-n prefix history search, alt-s to prepend sudo.
     set -g fish_greeting # no welcome banner
 
-    source $XDG_CONFIG_HOME/shell/aliases.sh
+    # ls: same flags as zsh's aliases.zsh. `ls` is a wrapper function so it
+    # applies everywhere; the short forms expand in place like the git ones.
+{{- if eq .chezmoi.os "darwin" }}
+    alias ls 'gls --color' # GNU ls from coreutils
+{{- else }}
+    alias ls 'ls --color'
+{{- end }}
+    abbr -a l ls
+    abbr -a ll ls -l
+    abbr -a la ls -a
+    abbr -a lla ls -la
 
     type -q zoxide; and zoxide init fish | source
     type -q mise; and mise activate fish | source
