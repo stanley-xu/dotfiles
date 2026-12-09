@@ -31,13 +31,10 @@
 	ff = pull --ff-only
 
 	# Push
-	pushup = "!git push --set-upstream origin $(git branch --show-current)"
 	pf = push --force-with-lease
 
 	# Workflows
-	unstage = reset HEAD --
-	discard = checkout --
-	amend = commit --amend HEAD
+	amend = commit --amend
 	amend-reuse = commit --amend --reuse-message HEAD
 	cp = cherry-pick --ff
 	wt = worktree
