@@ -16,6 +16,7 @@ status is-interactive; or return
 abbr -a g git
 
 # Status and diff
+abbr -a gst git status --short # `git stat`; kept from zsh's gst, not gstat
 abbr -a gsh git show
 abbr -a gd git diff
 abbr -a gl git log
