@@ -1,6 +1,10 @@
+# Docs: any *.md in the repo stays in the repo and is never deployed
 README.md
+**/*.md
 docs
 docs/**
+# ...except Claude Code config, where .md files are the config (e.g. agents)
+!.claude/**
 
 # Managed by Homebrew, not chezmoi
 .zprofile
