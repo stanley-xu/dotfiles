@@ -6,9 +6,9 @@
 # so `git config --global`, credential helpers, gh, etc. can edit ~/.gitconfig
 # freely without fighting chezmoi.
 #
-# Set your identity here — it stays local and is never tracked. Use a private
-# email (e.g. GitHub's <id>+<user>@users.noreply.github.com) to avoid leaking it:
+# Your identity comes from ~/.gitconfig.root. To commit as someone else on this
+# machine (e.g. a work account), override it here:
 #   git config --global user.name  "Your Name"
-#   git config --global user.email "<id>+<user>@users.noreply.github.com"
+#   git config --global user.email "you@work.example"
 [include]
 	path = ~/.gitconfig.root

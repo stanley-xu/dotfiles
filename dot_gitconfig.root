@@ -1,5 +1,9 @@
-# No [user] here on purpose: identity is per-person / per-machine, so it lives in
-# the untracked ~/.gitconfig (see create_dot_gitconfig), never in this shared baseline.
+# Default identity for every machine. The email is GitHub's public noreply
+# address, so it reveals nothing that isn't already on every commit. Override it
+# in the local ~/.gitconfig on machines that commit as someone else (e.g. work).
+[user]
+	name = Stanley Xu
+	email = 16456356+stanley-xu@users.noreply.github.com
 [alias]
 	# Status and diff
 	stat = status --short # likely have the shell alias `gst`
