@@ -1,3 +1,0 @@
-# Local override files: never commit, even if they accidentally land in source.
-# Real overrides live in $HOME (e.g. ~/.vimrc.local), loaded at runtime.
-dot_*.local

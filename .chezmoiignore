@@ -1,4 +1,6 @@
 README.md
+docs
+docs/**
 
 # Managed by Homebrew, not chezmoi
 .zprofile
@@ -8,9 +10,6 @@ README.md
 
 # Consumed by run_onchange_install-from-brewfile.sh.tmpl, not deployed as a dotfile
 Brewfile
-
-# Local override files (e.g. ~/.vimrc.local): live in $HOME, never managed by chezmoi.
-*.local
 
 # Karabiner is opt-in: its config only deploys on Macs where the app is installed
 # (`brew install --cask karabiner-elements`, then `chezmoi apply`).

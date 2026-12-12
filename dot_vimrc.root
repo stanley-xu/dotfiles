@@ -1,0 +1,4 @@
+" Shared vim baseline, managed by chezmoi (dot_vimrc.root).
+"
+" ~/.vimrc sources this file at its top, so per-machine settings added below
+" that line override it. chezmoi writes ~/.vimrc once and never touches it again.
