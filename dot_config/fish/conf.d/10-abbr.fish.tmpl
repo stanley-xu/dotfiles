@@ -1,0 +1,22 @@
+# Abbreviations, managed by chezmoi. Generated from .chezmoidata/abbr.yaml,
+# which zsh shares (dot_config/zsh/abbr.zsh.tmpl): edit the list there.
+
+status is-interactive; or return
+
+{{- /* Flag abbreviations: every flag combination, from .chezmoitemplates/flag-abbrs */}}
+{{- range splitList "\n" (includeTemplate "flag-abbrs" . | trim) }}
+{{-   if hasPrefix "#" . }}
+
+{{ . }}
+{{-   else }}
+{{-     $p := splitList "\t" . }}
+abbr -a {{ index $p 0 }} '{{ index $p 1 }}'
+{{-   end }}
+{{- end }}
+{{- range .abbr }}
+
+# {{ .section }}
+{{- range $name, $expansion := .abbrs }}
+abbr -a {{ $name }}{{ if contains "%" $expansion }} --set-cursor{{ end }} '{{ $expansion }}'
+{{- end }}
+{{- end }}

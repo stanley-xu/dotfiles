@@ -1,0 +1,48 @@
+{{- /*
+  Expands one flagAbbr entry (.chezmoidata/abbr.yaml) into "name<TAB>expansion"
+  lines: one per ordering of every subset of its flags, the bare name first.
+  Called with (dict "entry" <flagAbbr entry> "taken" <names already used>).
+*/ -}}
+{{- $e := .entry -}}
+{{- $taken := .taken -}}
+{{- $letters := keys $e.flags | sortAlpha -}}
+{{- range $letters -}}
+{{-   if ne (len .) 1 -}}
+{{-     fail (printf "flagAbbr %s: flag key %q must be one character" $e.name .) -}}
+{{-   end -}}
+{{- end -}}
+{{- /* Breadth-first: each round extends every combo by one unused letter. */ -}}
+{{- $combos := list "" -}}
+{{- $frontier := list "" -}}
+{{- range $letters -}}
+{{-   $next := list -}}
+{{-   range $prefix := $frontier -}}
+{{-     range $l := $letters -}}
+{{-       if not (contains $l $prefix) -}}
+{{-         $next = append $next (print $prefix $l) -}}
+{{-       end -}}
+{{-     end -}}
+{{-   end -}}
+{{-   $combos = concat $combos $next -}}
+{{-   $frontier = $next -}}
+{{- end -}}
+{{- range $c := $combos -}}
+{{-   $name := print $e.name $c -}}
+{{-   if has $name $taken -}}
+{{-     fail (printf "flagAbbr %s: generated %q clashes with another abbreviation" $e.name $name) -}}
+{{-   end -}}
+{{-   $short := "" -}}
+{{-   $long := list -}}
+{{-   range $ch := splitList "" $c -}}
+{{-     $f := get $e.flags $ch -}}
+{{-     if regexMatch "^-[^-]+$" $f -}}
+{{-       $short = print $short (trimPrefix "-" $f) -}}
+{{-     else -}}
+{{-       $long = append $long $f -}}
+{{-     end -}}
+{{-   end -}}
+{{-   $exp := $e.command -}}
+{{-   if $short -}}{{- $exp = print $exp " -" $short -}}{{- end -}}
+{{-   range $long -}}{{- $exp = print $exp " " . -}}{{- end }}
+{{ $name }}	{{ $exp }}
+{{- end -}}

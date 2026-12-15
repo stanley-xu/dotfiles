@@ -1,12 +1,14 @@
-# Git abbreviations, shared by fish and zsh. Rendered into:
-#   dot_config/fish/conf.d/10-git-abbr.fish.tmpl  (fish's built-in `abbr`)
-#   dot_config/zsh/abbr.zsh.tmpl                  (the zsh-abbr plugin)
+# Shell abbreviations, shared by fish and zsh. Rendered into:
+#   dot_config/fish/conf.d/10-abbr.fish.tmpl  (fish's built-in `abbr`)
+#   dot_config/zsh/abbr.zsh.tmpl              (the zsh-abbr plugin)
 #
-# Naming: `g` + the matching alias in dot_gitconfig.root, so `git d` and `gd`
-# mean the same thing. Abbreviations expand in place when you press space or
-# enter, so the screen and history show the real git command. They only
-# expand as the first word of a command, so `git add gd` is never touched.
+# Abbreviations expand in place when you press space or enter, so the screen
+# and history show the real command. They only expand as the first word of a
+# command, so `git add gd` is never touched.
 # ctrl-space inserts a space without expanding, to run a real `gs` etc. once.
+#
+# Git naming: `g` + the matching alias in dot_gitconfig.root, so `git d` and
+# `gd` mean the same thing.
 #
 # A `%` in an expansion marks where the cursor lands after expanding.
 # Expansions are wrapped in single quotes, so don't use `'` inside one.
@@ -14,7 +16,24 @@
 # Not here on purpose:
 #   amend, amend-reuse  descriptive words already, so use `git <name>`
 #   cp (cherry-pick)    `gcp` is GNU cp from coreutils
-gitAbbr:
+
+# Flag abbreviations: `name` expands to `command`, and each one-letter flag
+# key typed after the name adds its flag, in any order and combination. With
+# flags l and a, `l ll la lla lal` are all defined. Short flags merge into one
+# group (`lal` -> `ls --color=auto -al`). n flags make sum(n!/(n-k)!) names
+# (2 -> 5, 3 -> 16, 4 -> 65), so keep each list short. Generated names must
+# not clash with each other or with the plain abbreviations below; applying
+# fails if they do. Expanded by .chezmoitemplates/flag-abbr-combos.
+flagAbbr:
+  - section: "ls; --color=auto colors only in a terminal, so pipes stay clean"
+    name: l
+    command: ls --color=auto
+    flags:
+      l: -l # long listing
+      a: -a # all, including dotfiles
+
+# Plain abbreviations: name -> expansion.
+abbr:
   - section: "`g acm` expands to `git acm`, so every gitconfig alias works after `g` too"
     abbrs:
       g: git

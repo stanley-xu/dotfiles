@@ -1,17 +1,9 @@
-# zsh aliases, sourced by main.zsh. fish has its own ls in conf.d/00-root.fish.
-# Git abbreviations (g, gst, gd, ...) are in abbr.zsh, shared with fish via
-# .chezmoidata/abbr.yaml.
+# zsh aliases, sourced by main.zsh. Abbreviations (l, ll, g, gst, gd, ...)
+# are in abbr.zsh, shared with fish via .chezmoidata/abbr.yaml.
 
 # Shell
-# --color=auto colors only when printing to a terminal, so pipes stay clean.
-# macOS ls takes the same flag, but in auto mode only colors when CLICOLOR
-# (or COLORTERM) is set.
 {{- if eq .chezmoi.os "darwin" }}
+# macOS ls only colors in --color=auto mode (the l/ll/la/lla abbreviations)
+# when CLICOLOR or COLORTERM is set; CLICOLOR also colors a bare `ls`.
 export CLICOLOR=1
 {{- end }}
-alias ls='ls --color=auto'
-alias l='ls'
-alias ll='ls -l'
-alias la='ls -a'
-alias lla='ls -la'
-
