@@ -1,0 +1,16 @@
+# Git abbreviations for the zsh-abbr plugin (loaded in install-tools.zsh),
+# managed by chezmoi. Generated from .chezmoidata/abbr.yaml, which fish shares
+# (dot_config/fish/conf.d/10-git-abbr.fish.tmpl): edit the list there.
+#
+# --session keeps them out of zsh-abbr's own saved file, since this file is
+# the source of truth. --force --quieter lets a name shadow a real command
+# (e.g. ghostscript's `gs`) without a warning, as fish does.
+
+(( $+functions[abbr] )) || return
+{{- range .gitAbbr }}
+
+# {{ .section }}
+{{- range $name, $expansion := .abbrs }}
+abbr --session --force --quieter {{ $name }}='{{ $expansion }}'
+{{- end }}
+{{- end }}

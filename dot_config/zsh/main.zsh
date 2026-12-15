@@ -30,3 +30,6 @@ source ~/.config/zsh/aliases.zsh
 
 # Install and initialize tools (fzf, zinit, zoxide, mise)
 source ~/.config/zsh/install-tools.zsh
+
+# Git abbreviations (needs zsh-abbr from install-tools.zsh)
+source ~/.config/zsh/abbr.zsh

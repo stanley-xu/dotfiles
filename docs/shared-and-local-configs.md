@@ -67,7 +67,7 @@ Some tools already load several config files in a fixed order, so the shared bas
 
 fish sources every `conf.d/*.fish` before `config.fish`. The `00-` prefix makes the baseline run before any other `conf.d` snippet, so those override it too. Templating and per-OS branches go in the baseline's source file (`dot_config/fish/conf.d/00-root.fish.tmpl`), same as `dot_zshrc.root.tmpl`.
 
-Aliases are per shell: zsh sources `~/.config/zsh/aliases.zsh`; fish defines `ls` in `00-root.fish` and git abbreviations (`g` + the gitconfig alias name, e.g. `gd` → `git diff`) in `conf.d/10-git-abbr.fish`. Git aliases in `~/.gitconfig.root` work in both. Installers that append to `~/.zshrc` don't know about fish, so port those lines into `config.fish` by hand (use `fish_add_path -g`, not plain `fish_add_path`, which persists to `fish_variables` instead of the file).
+Aliases are per shell: zsh sources `~/.config/zsh/aliases.zsh`; fish defines `ls` in `00-root.fish`. Git abbreviations (`g` + the gitconfig alias name, e.g. `gd` → `git diff`) are shared: both shells' files are generated from `.chezmoidata/abbr.yaml`, as `conf.d/10-git-abbr.fish` for fish and `~/.config/zsh/abbr.zsh` for zsh (via the zsh-abbr plugin). Git aliases in `~/.gitconfig.root` work in both. Installers that append to `~/.zshrc` don't know about fish, so port those lines into `config.fish` by hand (use `fish_add_path -g`, not plain `fish_add_path`, which persists to `fish_variables` instead of the file).
 
 fish runs inside Ghostty only (`command = /opt/homebrew/bin/fish` in Ghostty's *local* config, while fish is still an experiment); the login shell stays zsh.
 

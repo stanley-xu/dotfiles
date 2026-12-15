@@ -52,6 +52,10 @@ zinit light zsh-users/zsh-syntax-highlighting
 zinit light zsh-users/zsh-completions
 zinit light zsh-users/zsh-autosuggestions
 zinit light Aloxaf/fzf-tab
+# fish-style abbreviations (expand on space/enter); defined in abbr.zsh.
+# A `%` in an expansion marks where the cursor lands.
+ABBR_SET_EXPANSION_CURSOR=1
+zinit light olets/zsh-abbr
 
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}' # update autocomplete matcher to be case-insensitive
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}" # colourize completions

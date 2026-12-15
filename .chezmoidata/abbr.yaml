@@ -1,0 +1,49 @@
+# Git abbreviations, shared by fish and zsh. Rendered into:
+#   dot_config/fish/conf.d/10-git-abbr.fish.tmpl  (fish's built-in `abbr`)
+#   dot_config/zsh/abbr.zsh.tmpl                  (the zsh-abbr plugin)
+#
+# Naming: `g` + the matching alias in dot_gitconfig.root, so `git d` and `gd`
+# mean the same thing. Abbreviations expand in place when you press space or
+# enter, so the screen and history show the real git command. They only
+# expand as the first word of a command, so `git add gd` is never touched.
+# ctrl-space inserts a space without expanding, to run a real `gs` etc. once.
+#
+# A `%` in an expansion marks where the cursor lands after expanding.
+# Expansions are wrapped in single quotes, so don't use `'` inside one.
+#
+# Not here on purpose:
+#   amend, amend-reuse  descriptive words already, so use `git <name>`
+#   cp (cherry-pick)    `gcp` is GNU cp from coreutils
+gitAbbr:
+  - section: "`g acm` expands to `git acm`, so every gitconfig alias works after `g` too"
+    abbrs:
+      g: git
+  - section: Status and diff
+    abbrs:
+      gst: git status --short # `git stat`; kept from zsh's gst, not gstat
+      gsh: git show
+      gd: git diff
+      gl: git log
+      glo: git log --pretty=oneline --abbrev-commit
+      glg: git log --graph --decorate --pretty=oneline --abbrev-commit
+  - section: Staging and committing
+    abbrs:
+      ga: git add
+      gaa: git add .
+      gac: git add . && git commit
+      gcm: git commit --message "%"
+      gacm: git add . && git commit --message "%"
+  - section: Branches and working tree
+    abbrs:
+      gs: git switch
+      gco: git checkout
+      gr: git restore
+      grs: git reset
+      grb: git rebase
+      gwt: git worktree
+  - section: Remote
+    abbrs:
+      gf: git fetch
+      gfo: git fetch origin
+      gff: git pull --ff-only
+      gpf: git push --force-with-lease

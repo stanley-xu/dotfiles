@@ -1,5 +1,6 @@
-# zsh aliases, sourced by main.zsh. fish has its own: ls in
-# conf.d/00-root.fish, git abbreviations in conf.d/10-git-abbr.fish.
+# zsh aliases, sourced by main.zsh. fish has its own ls in conf.d/00-root.fish.
+# Git abbreviations (g, gst, gd, ...) are in abbr.zsh, shared with fish via
+# .chezmoidata/abbr.yaml.
 
 # Shell
 {{- if eq .chezmoi.os "darwin" }}
@@ -12,7 +13,3 @@ alias ll='ls -l'
 alias la='ls -a'
 alias lla='ls -la'
 
-# Git
-# Most git aliases moved to gitconfig for portability
-alias g='git'
-alias gst='git status --short'
