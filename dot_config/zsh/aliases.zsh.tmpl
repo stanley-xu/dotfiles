@@ -3,11 +3,13 @@
 # .chezmoidata/abbr.yaml.
 
 # Shell
+# --color=auto colors only when printing to a terminal, so pipes stay clean.
+# macOS ls takes the same flag, but in auto mode only colors when CLICOLOR
+# (or COLORTERM) is set.
 {{- if eq .chezmoi.os "darwin" }}
-alias ls='gls --color'
-{{- else }}
-alias ls='ls --color'
+export CLICOLOR=1
 {{- end }}
+alias ls='ls --color=auto'
 alias l='ls'
 alias ll='ls -l'
 alias la='ls -a'

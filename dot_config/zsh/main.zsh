@@ -25,6 +25,14 @@ bindkey -e # emacs-mode hotkeys (e.g. CTRL + F to accept autosuggest)
 bindkey '^p' history-search-backward
 bindkey '^n' history-search-forward
 
+# LS_COLORS, for colored completions (install-tools.zsh) and GNU tools.
+# GNU dircolors is `gdircolors` on macOS (coreutils), `dircolors` on Linux.
+if (( $+commands[gdircolors] )); then
+  eval "$(gdircolors -b)"
+elif (( $+commands[dircolors] )); then
+  eval "$(dircolors -b)"
+fi
+
 # Aliases
 source ~/.config/zsh/aliases.zsh
 

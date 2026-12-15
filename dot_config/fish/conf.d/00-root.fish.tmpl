@@ -30,10 +30,9 @@ if status is-interactive
     # ls: same flags as zsh's aliases.zsh. `ls` is a wrapper function so it
     # applies everywhere; the short forms expand in place like the git ones.
 {{- if eq .chezmoi.os "darwin" }}
-    alias ls 'gls --color' # GNU ls from coreutils
-{{- else }}
-    alias ls 'ls --color'
+    set -gx CLICOLOR 1 # macOS ls only colors in --color=auto mode with this
 {{- end }}
+    alias ls 'ls --color=auto'
     abbr -a l ls
     abbr -a ll ls -l
     abbr -a la ls -a
