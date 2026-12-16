@@ -25,3 +25,14 @@ abbr --session --force --quieter {{ index $p 0 }}='{{ index $p 1 }}'
 abbr --session --force --quieter {{ $name }}='{{ $expansion }}'
 {{- end }}
 {{- end }}
+
+# zsh-syntax-highlighting doesn't know about abbreviations and paints them red
+# as unknown commands. Colour a line that is just an abbreviation like a
+# command instead (fish does this on its own). Keys are stored quoted, so (Qk).
+if (( ${#ABBR_REGULAR_SESSION_ABBREVIATIONS} )); then
+  ZSH_HIGHLIGHT_HIGHLIGHTERS=(${ZSH_HIGHLIGHT_HIGHLIGHTERS:-main} regexp)
+  ZSH_HIGHLIGHT_REGEXP+=(
+    '^[[:space:]]*('${(j:|:)${(Qk)ABBR_REGULAR_SESSION_ABBREVIATIONS}}')$'
+    "${ZSH_HIGHLIGHT_STYLES[command]:-fg=green}"
+  )
+fi

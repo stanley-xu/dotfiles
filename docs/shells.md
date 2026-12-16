@@ -29,6 +29,8 @@ Both shells' files are generated from one list, `.chezmoidata/abbr.yaml`. Edit o
 
 Git abbreviations are `g` + the matching git alias, so `gd` and `git d` mean the same thing.
 
+Typed on its own, an abbreviation is coloured like a valid command. fish does this itself. In zsh, `abbr.zsh` adds zsh-syntax-highlighting's `regexp` highlighter, built from the loaded abbreviations, because otherwise names like `gst` show in red as unknown commands.
+
 ## ls colors
 
 The `l` abbreviations use plain `ls --color=auto`, which colors in a terminal and keeps pipes clean on both macOS and Linux. On macOS, `CLICOLOR=1` is set so the built-in `ls` colors in that mode (and when you type a bare `ls`).
